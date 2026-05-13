@@ -1,0 +1,20 @@
+BAGISTO + NEWAPP
+
+1. Fonctionnalités de reinitialisation de données 
+2. Import de fichier 
+3. l’échange de données avec l’API Bagisto se fera au format JSON
+
+GET données (categorie,produits)
+Par api :
+    -http://localhost:8000/api/categories = GETcategorie
+
+Fonctionnalités Afficher liste categorie
+    -lister les categorie (tout les categorie)
+
+Page Affichage 
+    -categorie.tsx
+        -tableau comme celle de Bagisto
+
+Css
+    -categorie.css
+        or tous dans un css fait 
