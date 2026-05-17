@@ -12,6 +12,7 @@ function AllProducts() {
         const fetchProduct = async () => {
                     try {
                         const items = await getProductByCategory(id);
+                        console.log(items);
                         const cartData = items.data;
         
                         setProducts(cartData);

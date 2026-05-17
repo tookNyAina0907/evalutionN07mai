@@ -10,7 +10,7 @@ export const createOrder = async (orderData) => {
     return response.data;
 };
 
-export const createAddresses = async (adresseData) => {
+export const createAddresses = async (adresseData,userToken) => {
     const addressData = {
         billing: {
             id: null,
@@ -48,7 +48,7 @@ export const createAddresses = async (adresseData) => {
         addressData,
         {
             headers: {
-                Authorization: `Bearer ${localStorage.getItem("token")}`,
+                Authorization: `Bearer ${userToken}`,
                 Accept: "application/json",
                 "Content-Type": "application/json",
             },
@@ -58,7 +58,7 @@ export const createAddresses = async (adresseData) => {
     return response.data;
 };
 
-export const saveShippingMethod = async () => {
+export const saveShippingMethod = async (usertoken) => {
     const formData = new FormData();
     const shippingMethod = "free_free";
     formData.append("shipping_method", shippingMethod);
@@ -68,7 +68,7 @@ export const saveShippingMethod = async () => {
         formData,
         {
             headers: {
-                Authorization: `Bearer ${localStorage.getItem("token")}`,
+                Authorization: `Bearer ${usertoken}`,
                 Accept: "application/json",
             },
         }
@@ -77,7 +77,7 @@ export const saveShippingMethod = async () => {
     return response.data;
 };
 
-export const savePaymentMethod = async () => {
+export const savePaymentMethod = async (usertoken) => {
     const paymentMethod = "cashondelivery";
     const response = await apiClient.post(
         "/v1/customer/checkout/save-payment",
@@ -88,7 +88,7 @@ export const savePaymentMethod = async () => {
         },
         {
             headers: {
-                Authorization: `Bearer ${localStorage.getItem("token")}`,
+                Authorization: `Bearer ${usertoken}`,
                 Accept: "application/json",
                 "Content-Type": "application/json",
             },
@@ -98,13 +98,13 @@ export const savePaymentMethod = async () => {
     return response.data;
 };
 
-export const validerCommande = async () => {
+export const validerCommande = async (usertoken) => {
     const response = await apiClient.post(
         "/v1/customer/checkout/save-order",
         {},
         {
             headers: {
-                Authorization: `Bearer ${localStorage.getItem("token")}`,
+                Authorization: `Bearer ${usertoken}`,
                 Accept: "application/json",
             },
         }

@@ -8,6 +8,7 @@ function Order() {
     const fetchOrders = async () => {
       try {
         const ordersData = await getOrders();
+        console.log("Orders fetched:", ordersData);
         setOrders(ordersData.data);
       } catch (error) {
         console.error(
