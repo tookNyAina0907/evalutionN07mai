@@ -6,7 +6,7 @@ function Categorie() {
   const navigate = useNavigate();
   let [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
-  let [page, setPage] = useState(1);
+  let [page, setPage] = useState(5);
   useEffect(() => {
     setLoading(true);
 

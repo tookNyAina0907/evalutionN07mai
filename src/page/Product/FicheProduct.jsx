@@ -11,7 +11,8 @@ function FicheProduct() {
 
         const formData = new FormData(e.target);
         const quantity = formData.get("quantity");
-        addToCart(productId, quantity)
+        const tokenUser = localStorage.getItem("token");
+        addToCart(productId, quantity,tokenUser)
             .then((data) => {
                 console.log("Produit ajouté au panier :", data);
             })

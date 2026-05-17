@@ -5,7 +5,9 @@ import apiClient from "../api/acces";
 //   return response.data;
 // };
 
-export const addToCart = async (productId, quantity) => {
+
+
+export const addToCart = async (productId, quantity , UserToken) => {
     const response = await apiClient.post(`/v1/customer/cart/add/${productId}`, {
         product_id: productId,
         is_buy_now: 0,
@@ -13,7 +15,7 @@ export const addToCart = async (productId, quantity) => {
     },
         {
             headers: {
-                Authorization: "Bearer " + localStorage.getItem("token"),
+                Authorization: "Bearer " + UserToken,
                 Accept: "application/json",
             },
         }

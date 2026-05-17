@@ -9,7 +9,7 @@ function Checkout() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+    const usertoken = localStorage.getItem("token");
     const formData = new FormData(e.target);
 
     const data = {
@@ -26,18 +26,10 @@ function Checkout() {
     try {
       setLoading(true);
       setMessage("");
-      const addressResponse = await createAddresses(data);
+      const addressResponse = await createAddresses(data,usertoken);
       console.log("Adresse enregistrée :", addressResponse);
 
-      const shippingResponse = await saveShippingMethod();
-      console.log("Méthode de livraison enregistrée :");
-
-      const paymentResponse = await savePaymentMethod();
-      console.log("Méthode de paiement enregistrée :");
-
-
-
-      setMessage("Commande validée avec succès.");
+      setMessage("Adresse validée avec succès.");
     } catch (error) {
       console.error("Erreur :", error.response?.data || error.message);
       setMessage("Erreur lors de la validation de la commande.");
@@ -48,13 +40,23 @@ function Checkout() {
 
   const handleValiderCommande = async () => {
     try {
-      const response = await validerCommande();
+      const usertoken = localStorage.getItem("token");
+      const shippingResponse = await saveShippingMethod(usertoken);
+      console.log("Méthode de livraison enregistrée :");
+
+      const paymentResponse = await savePaymentMethod(usertoken);
+      console.log("Méthode de paiement enregistrée :");
+      const response = await validerCommande(usertoken);
+      const order = response.data.order;
+      console.log("aaaaaa",order.id);
+      const items = order.items;
+      console.log("itemss",items);
       console.log("Commande validée !");
     } catch (error) {
       setMessage("Erreur lors de la validation de la commande.");
       console.error("Erreur lors de la validation de la commande :", error.response?.data || error.message);
     }
-    
+
   }
 
   return (

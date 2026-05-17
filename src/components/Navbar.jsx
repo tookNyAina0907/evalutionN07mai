@@ -7,6 +7,7 @@ function Navbar() {
       <Link to="/Categorie">Catégories</Link>
       <Link to="/panier">Panier</Link>
       <Link to="/commandes">Commandes</Link>
+      <Link to="/favoris">favoris</Link>
     </nav>
   );
 }
